@@ -3,7 +3,7 @@ class Feature_Engineering:
         self.x1 = x1
         self.x2 = x2
 
-    def festure_1():
+    def feature_1():
         pass
 
     def feature_2():

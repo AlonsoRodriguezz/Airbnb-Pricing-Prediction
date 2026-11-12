@@ -259,6 +259,7 @@ source = { editable = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "ipykernel" },
+    { name = "joblib" },
     { name = "matplotlib" },
     { name = "numpy" },
     { name = "pandas" },
@@ -270,6 +271,7 @@ dependencies = [
 requires-dist = [
     { name = "fastapi", specifier = ">=0.162.5" },
     { name = "ipykernel", specifier = ">=7.4.0" },
+    { name = "joblib", specifier = ">=1.6.0" },
     { name = "matplotlib", specifier = ">=3.11.2" },
     { name = "numpy", specifier = ">=2.5.4" },
     { name = "pandas", specifier = ">=3.1.1" },

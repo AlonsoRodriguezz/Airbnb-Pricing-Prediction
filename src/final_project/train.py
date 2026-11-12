@@ -3,8 +3,11 @@ class Train:
         self.x1 = x1
         self.x2 = x2
 
-    def method_1():
+    def cross_validation():
         pass
 
-    def method_2():
+    def hyperparameter_tuning():
+        pass
+
+    def train_model():
         pass
