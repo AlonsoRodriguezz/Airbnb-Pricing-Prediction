@@ -11,7 +11,9 @@ dependencies = [
     "fastapi>=0.162.5",
     "ipykernel>=7.4.0",
     "matplotlib>=3.11.2",
+    "numpy>=2.5.4",
     "pandas>=3.1.1",
+    "pydantic>=2.14.3",
     "scikit-learn>=1.9.1",
 ]
 
