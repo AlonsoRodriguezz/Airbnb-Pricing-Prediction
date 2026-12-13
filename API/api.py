@@ -1,17 +1,41 @@
-
+from contextlib import asynccontextmanager
 from typing import Literal
 
-from fastapi import FastAPI
+import joblib
+import pandas as pd
+from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 
+MODEL_PATH = "artifacts/pipeline.joblib"
+
+# Holds the loaded model; stays empty if the file does not exist
+model = {}
+
+
+# Runs on server startup (before yield) and shutdown (after yield)
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    try:
+        model["pipeline"] = joblib.load(MODEL_PATH)
+    except FileNotFoundError:
+        pass
+
+    yield
+
+    model.clear()
+
+
+# Sri (lifespan added)
 app = FastAPI(
     title="Airbnb Price Prediction API",
     description="Predicts Airbnb listing prices across 10 European cities.",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 
+# Sri: input schema; FastAPI returns 422 if a field breaks the rules
 class AirbnbListing(BaseModel):
     city: Literal[
         "amsterdam", "athens", "barcelona", "berlin",
@@ -41,10 +65,21 @@ class AirbnbListing(BaseModel):
     is_weekend: Literal[0, 1]
 
 
+# Sri: endpoint definition
 @app.post("/predict")
 def predict(listing: AirbnbListing):
-    return {
-        "message": "Listing received successfully",
-        "city": listing.city,
-        "bedrooms": listing.bedrooms
-    }
+    if "pipeline" not in model:
+        raise HTTPException(status_code=503, detail="Model not loaded")
+
+    # Single row with the same format as the training CSV
+    df = pd.DataFrame([listing.model_dump()])
+
+    # The pipeline handles features, one-hot encoding, prediction and back-transform to EUR
+    prediction = model["pipeline"].predict(df)
+
+    return {"predicted_price": round(float(prediction[0]), 2)}
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "model_loaded": "pipeline" in model}
