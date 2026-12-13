@@ -1,40 +1,30 @@
 from abc import ABC, abstractmethod
+from sklearn.base import BaseEstimator, TransformerMixin
 
-class FeatureEngineering(abc):
-    @abstractmethod
-    def feature_1(self):
-        pass
-
-    @abstractmethod
-    def feature_2(self):
-        pass
+class FeatureEngineering(ABC, BaseEstimator, TransformerMixin):
+    def fit(self, X, y=None):
+        return self
 
     @abstractmethod
-    def feature_3(self):
+    def transform(self, X):
         pass
 
+class PersonsPerBedroom(FeatureEngineering):
+    def transform(self, X):
+        return X.assign(persons_per_bedroom=X['person_capacity']/(X['bedrooms'] + 0.5))
 
-class Feature1_generator(FeatureEngineering):
-    def feature_1():
-        # instructions to construct the feature
-        pass
+class MetroToCenterRatio(FeatureEngineering):
+    def transform(self, X):
+        return X.assign(metro_to_center_ratio=X['metro_dist']/(X['dist'] + 0.1))
 
-class Feature2_generator(FeatureEngineering):
-    def feature_2():
-        # instructions to construct the feature
-        pass
+class LocationScore(FeatureEngineering):
+    def transform(self, X):
+        return X.assign(location_score=(X['attr_index_norm'] + X['rest_index_norm'])/2)
 
-class Feature3_generator(FeatureEngineering):
-    def feature_3():
-        # instructions to construct the feature
-        pass
+class HostTier(FeatureEngineering):
+    def transform(self, X):
+        return X.assign(host_tier=X['multi'] + 2 * X['biz'])
 
-class Feature4_generator(FeatureEngineering):
-    def feature_4():
-        # instructions to construct the feature
-        pass
-
-class Feature5_generator(FeatureEngineering):
-    def feature_5():
-        # instructions to construct the feature
-        pass
+class RatingIndex(FeatureEngineering):
+    def transform(self, X):
+        return X.assign(rating_index=X['cleanliness_rating'] * X['guest_satisfaction_overall'] / 100)

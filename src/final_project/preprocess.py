@@ -1,31 +1,36 @@
-from ABC import abc, abstractmethod
-import pandas as pd
-from sklearn.preprocessing import StandardScaler
+from abc import ABC, abstractmethod
+from sklearn.base import BaseEstimator, TransformerMixin
+from sklearn.compose import ColumnTransformer
+from sklearn.preprocessing import OneHotEncoder
 
-class BasePreprocess(abc):
-    @abstractmethod
-    def method_1(self):
-        pass
-
-    @abstractmethod
-    def method_2(self):
-        pass
+class BasePreprocess(ABC, BaseEstimator, TransformerMixin):
+    def fit(self, X, y=None):
+        return self
 
     @abstractmethod
-    def method_3(self):
+    def transform(self, X):
         pass
 
+class ColumnDropper(BasePreprocess):
+    def __init__(self, columns_to_drop): 
+        self.columns_to_drop = columns_to_drop
+    
+    def transform(self, X):
+        return X.drop(columns=self.columns_to_drop, errors='ignore')
 
-class Preprocess(BasePreprocess):
-    def __init__(self, x1, x2):
-        self.x1 = x1
-        self.x2 = x2
+class Transformer(BasePreprocess):
+    def __init__(self, cat_cols, num_cols):
+        self.cat_cols = cat_cols
+        self.num_cols = num_cols
 
-    def method_1():
-        pass
-
-    def method_2():
-        pass
-
-    def method_3():
-        pass
+    def fit(self, X, y=None):
+        self.transformer_ = ColumnTransformer(
+            transformers=[
+                ('cat', OneHotEncoder(handle_unknown='ignore', sparse_output=False), self.cat_cols),
+                ('num', 'passthrough', self.num_cols)],
+            remainder='drop')
+        self.transformer_.fit(X)
+        return self
+    
+    def transform(self, X):
+        return self.transformer_.transform(X)
