@@ -84,15 +84,18 @@ with st.expander("Advanced Options"):
 
     guest_satisfaction_overall = st.slider(
         "Guest satisfaction",
-        0.0, 100.0, 95.0
+        0.0, 100.0, 95.0,
+        step=5.0
     )
 
     st.subheader("Location Quality")
 
-    dist = st.number_input(
+    dist = st.slider(
         "Distance from city centre (km)",
         min_value=0.0,
-        value=1.5
+        max_value=30.0,
+        value=5.0,
+        step=1
     )
 
     metro_dist = st.number_input(
@@ -103,12 +106,18 @@ with st.expander("Advanced Options"):
 
     attr_index_norm = st.slider(
         "Attraction index",
-        0.0, 100.0, 80.0
+        min_value=0.0,
+        max_value=100.0,
+        value=80.0,
+        step=1
     )
 
     rest_index_norm = st.slider(
         "Restaurant index",
-        0.0, 100.0, 75.0
+        min_value=0.0,
+        max_value=100.0,
+        value=75.0,
+        step=1
     )
 
     st.subheader("Booking Conditions")
