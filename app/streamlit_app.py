@@ -1,6 +1,7 @@
 
 
 import streamlit as st
+import requests
 
 # Page configuration
 st.set_page_config(
@@ -128,13 +129,11 @@ with st.expander("Advanced Options"):
         format_func=lambda x: "Yes" if x == 1 else "No"
     )
 
-
-# Generate prediction button
+# Generate prediction
 if st.button("Generate Price Prediction", type="primary"):
 
-    # Collect all 14 inputs into a dictionary
     listing = {
-        "city": city,
+        "city": city.lower(),
         "room_type": room_type,
         "person_capacity": person_capacity,
         "host_is_superhost": host_is_superhost,
@@ -150,6 +149,11 @@ if st.button("Generate Price Prediction", type="primary"):
         "is_weekend": is_weekend
     }
 
-    st.success("Listing information collected!")
+    response = requests.post(
+        "http://127.0.0.1:8000/predict",
+        json=listing
+    )
 
-    st.json(listing)
+    prediction = response.json()["predicted_price"]
+
+    st.metric("Estimated Nightly Price", f"€{prediction:.2f}")

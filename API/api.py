@@ -7,7 +7,7 @@ from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 
-MODEL_PATH = "artifacts/pipeline.joblib"
+MODEL_PATH = "artifacts/model.pkl"
 
 # Holds the loaded model; stays empty if the file does not exist
 model = {}
