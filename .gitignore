@@ -8,3 +8,4 @@ wheels/
 .venv
 data/cities/
 .DS_Store
+src/.DS_Store
