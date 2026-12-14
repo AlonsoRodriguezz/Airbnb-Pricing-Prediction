@@ -9,7 +9,6 @@ from sklearn.compose import TransformedTargetRegressor
 from sklearn.model_selection import GroupKFold, cross_val_score
 from sklearn.pipeline import Pipeline
 
-#parent class for training
 class BaseModel(ABC):
     @abstractmethod
     def fit(self, X, y):
