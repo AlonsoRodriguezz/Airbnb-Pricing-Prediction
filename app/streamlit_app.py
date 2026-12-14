@@ -1,5 +1,3 @@
-
-
 from turtle import pd
 import streamlit as st
 import requests
@@ -53,8 +51,6 @@ bedrooms = st.number_input(
     max_value=10,
     value=2
 )
-
-# Advanced inputs
 
 # Advanced inputs
 with st.expander("Advanced Options"):

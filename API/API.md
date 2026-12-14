@@ -1,8 +1,6 @@
 # Airbnb Price Prediction API
 
-REST API that serves price predictions (EUR) for Airbnb listings in 10 European cities.
-It loads the trained pipeline produced by `main.py` and returns the predicted `realSum`
-for a single listing.
+REST API that serves price predictions (EUR) for Airbnb listings in 10 European cities. It loads the trained pipeline produced by `main.py` and returns the predicted `realSum` for a single listing.
 
 ## How to run
 
@@ -16,9 +14,7 @@ uv run uvicorn API.api:app --reload       # start the API at http://127.0.0.1:80
 
 Interactive documentation (Swagger UI): http://127.0.0.1:8000/docs
 
-The model is loaded once at startup. If `artifacts/pipeline.joblib` does not exist,
-the API still starts, but `/predict` returns HTTP 503 until the model is generated
-and the server is restarted.
+The model is loaded once at startup. If `artifacts/model.pkl` does not exist, the API still starts, but `/predict` returns HTTP 503 until the model is generated and the server is restarted.
 
 ## Endpoints
 
@@ -29,9 +25,7 @@ and the server is restarted.
 
 ## Input schema (`POST /predict`)
 
-The request body is a JSON object with the 14 raw fields below, in the same format
-as the dataset. Feature engineering, encoding and the log back-transform happen
-inside the pipeline, so engineered features must **not** be sent.
+The request body is a JSON object with the 14 raw fields below, in the same format as the dataset. Feature engineering, encoding and the log back-transform happen inside the pipeline, so engineered features must not be sent.
 
 | Field                        | Type  | Allowed values                                                                                  |
 |------------------------------|-------|-------------------------------------------------------------------------------------------------|
@@ -86,11 +80,8 @@ Response:
 | Code | When                                                                 |
 |------|----------------------------------------------------------------------|
 | 422  | Missing field, wrong type or value outside the allowed range        |
-| 503  | Model not loaded (`artifacts/pipeline.joblib` missing at startup)    |
+| 503  | Model not loaded (`artifacts/model.pkl` missing at startup)    |
 
 ## Maintenance
 
-The API only depends on the **raw input columns**. Adding or changing preprocessors,
-features or models in `src/final_project/` does not require changes to `api.py`:
-rerun `main.py` and restart the server. Update `AirbnbListing` in `api.py` (and the
-table above) only if the raw input columns change.
+The API only depends on the raw input columns. Adding or changing preprocessors, features or models in `src/final_project/` does not require changes to `api.py`: rerun `main.py` and restart the server. Update `AirbnbListing` in `api.py` (and the table above) only if the raw input columns change.

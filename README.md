@@ -1,6 +1,6 @@
 # Airbnb Europe Price Prediction
 
-End-to-end Machine Learning library, prediction API, and web app built for nightly Airbnb listing prices prediction across 10 European cities, leveraging data from .
+End-to-end Machine Learning library, prediction API, and web app built for nightly Airbnb listing prices prediction across 10 European cities, leveraging data from [Kaggle's Airbnb Prices in European cities dataset](https://www.kaggle.com/datasets/thedevastator/airbnb-prices-in-european-cities/data).
 
 ---
 ## Repository structure
@@ -36,7 +36,7 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 ```
 
 ---
-# Pipeline Overwiew
+## Pipeline Overview
 
 1. **Data Loading & Split:** `Loader` reads the CSV and `main.py` splits train/test (80/20) with `GroupShuffleSplit` grouped by `(lat, lng)` to prevent data leakage across repeated listings.
 
@@ -55,6 +55,7 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 ### 1. Clone this Repository
 ```bash
 git clone https://github.com/AlonsoRodriguezz/Final-Project-Computing-for-DS.git
+cd Final-Project-Computing-for-DS
 ```
 
 ### 2. Setup
@@ -97,6 +98,6 @@ All core components follow abstract base classes (`ABC`) to keep modules loosely
 
 ---
 ## Authorship
-Alonso Rodríguez
-Srinath Anand
-Eduardo Campos
+- Alonso Rodríguez
+- Srinath Anand
+- Eduardo Campos
