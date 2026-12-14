@@ -1,8 +1,8 @@
 
 
+from turtle import pd
 import streamlit as st
 import requests
-
 # Page configuration
 st.set_page_config(
     page_title="StayPrice",
@@ -157,3 +157,6 @@ if st.button("Generate Price Prediction", type="primary"):
     prediction = response.json()["predicted_price"]
 
     st.metric("Estimated Nightly Price", f"€{prediction:.2f}")
+
+    st.subheader("Listing Data Sent to API")
+    st.json(listing)  
