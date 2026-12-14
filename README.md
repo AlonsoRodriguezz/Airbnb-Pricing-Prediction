@@ -27,6 +27,8 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 ├── tests/
 │    ├── test_feature_engineering.py
 │    └── test_preprocess.py
+├── extra/
+│    └── EDA.py
 ├── uv.lock
 ├── pyproject.toml
 ├── .gitignore
