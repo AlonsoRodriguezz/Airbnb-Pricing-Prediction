@@ -1,4 +1,3 @@
-from turtle import pd
 import streamlit as st
 import requests
 # Page configuration
@@ -92,7 +91,7 @@ with st.expander("Advanced Options"):
         min_value=0.0,
         max_value=30.0,
         value=5.0,
-        step=1
+        step=1.0
     )
 
     metro_dist = st.number_input(
@@ -106,7 +105,7 @@ with st.expander("Advanced Options"):
         min_value=0.0,
         max_value=100.0,
         value=80.0,
-        step=1
+        step=1.0
     )
 
     rest_index_norm = st.slider(
@@ -114,7 +113,7 @@ with st.expander("Advanced Options"):
         min_value=0.0,
         max_value=100.0,
         value=75.0,
-        step=1
+        step=1.0
     )
 
     st.subheader("Booking Conditions")

@@ -1,32 +1,24 @@
 from contextlib import asynccontextmanager
 from typing import Literal
-
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-
 MODEL_PATH = "artifacts/model.pkl"
 
-# Holds the loaded model; stays empty if the file does not exist
 model = {}
 
-
-# Runs on server startup (before yield) and shutdown (after yield)
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     try:
         model["pipeline"] = joblib.load(MODEL_PATH)
     except FileNotFoundError:
         pass
-
     yield
-
     model.clear()
 
 
-# Sri (lifespan added)
 app = FastAPI(
     title="Airbnb Price Prediction API",
     description="Predicts Airbnb listing prices across 10 European cities.",
@@ -34,8 +26,6 @@ app = FastAPI(
     lifespan=lifespan
 )
 
-
-# Sri: input schema; FastAPI returns 422 if a field breaks the rules
 class AirbnbListing(BaseModel):
     city: Literal[
         "amsterdam", "athens", "barcelona", "berlin",
@@ -64,8 +54,6 @@ class AirbnbListing(BaseModel):
 
     is_weekend: Literal[0, 1]
 
-
-# Sri: endpoint definition
 @app.post("/predict")
 def predict(listing: AirbnbListing):
     if "pipeline" not in model:
