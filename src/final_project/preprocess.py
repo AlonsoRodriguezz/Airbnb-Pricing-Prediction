@@ -11,13 +11,6 @@ class BasePreprocess(ABC, BaseEstimator, TransformerMixin):
     def transform(self, X):
         pass
 
-class ColumnDropper(BasePreprocess):
-    def __init__(self, columns_to_drop): 
-        self.columns_to_drop = columns_to_drop
-    
-    def transform(self, X):
-        return X.drop(columns=self.columns_to_drop, errors='ignore')
-
 class Transformer(BasePreprocess):
     def __init__(self, cat_cols, num_cols):
         self.cat_cols = cat_cols
