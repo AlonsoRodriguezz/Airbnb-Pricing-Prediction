@@ -23,7 +23,7 @@ class Transformer(BasePreprocess):
                 ('num', 'passthrough', self.num_cols)],
             remainder='drop')
         self.transformer_.fit(X)
-        return self
+        return self 
     
     def transform(self, X):
         return self.transformer_.transform(X)
