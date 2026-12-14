@@ -25,9 +25,8 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 ├── app/
 │   └── streamlit_app.py
 ├── tests/
-│    ├── test1.py
-│    ├── test2.py
-│    └── test3.py
+│    ├── test_feature_engineering.py
+│    └── test_preprocess.py
 ├── uv.lock
 ├── pyproject.toml
 ├── .gitignore
