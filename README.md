@@ -1,6 +1,6 @@
 # Airbnb Europe Price Prediction
 
-End-to-end Machine Learning library, prediction API, and web app built for nightly Airbnb listing prices prediction across 10 European cities, leveraging data from [Kaggle's Airbnb Prices in European cities dataset](https://www.kaggle.com/datasets/thedevastator/airbnb-prices-in-european-cities/data).
+End-to-end Machine Learning library, prediction API, and web app built for nightly Airbnb listing prices prediction (2-night stay for 2 guests in EUR) across 10 European cities, leveraging data from [Kaggle's Airbnb Prices in European cities dataset](https://www.kaggle.com/datasets/thedevastator/airbnb-prices-in-european-cities/data).
 
 ---
 ## Repository structure
@@ -13,8 +13,7 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 │       ├── test.py
 │       ├── loader.py
 │       ├── preprocess.py
-│       ├── feature_engineering.py
-│       └── EDA.ipynb
+│       └── feature_engineering.py
 ├── artifacts/
 │   └── model.pkl
 ├── data/
@@ -28,7 +27,7 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 │    ├── test_feature_engineering.py
 │    └── test_preprocess.py
 ├── extra/
-│    └── EDA.py
+│    └── EDA.ipynb
 ├── uv.lock
 ├── pyproject.toml
 ├── .gitignore
