@@ -7,9 +7,9 @@ REST API that serves price predictions (EUR) for Airbnb listings in 10 European 
 From the repository root:
 
 ```bash
-uv sync                                   # install dependencies
-uv run python main.py                     # train and save artifacts/pipeline.joblib
-uv run uvicorn API.api:app --reload       # start the API at http://127.0.0.1:8000
+uv sync
+uv run python main.py
+uv run uvicorn API.api:app --reload
 ```
 
 Interactive documentation (Swagger UI): http://127.0.0.1:8000/docs
