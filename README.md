@@ -7,10 +7,10 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 
 ```bash
 ├── src/
-│   └── final_project/
+│   └── airbnb_pricing/
 │       ├── __init__.py
 │       ├── train.py 
-│       ├── test.py
+│       ├── metrics.py
 │       ├── loader.py
 │       ├── preprocess.py
 │       └── feature_engineering.py
@@ -89,13 +89,13 @@ uv run streamlit run app/streamlit_app.py
 
 All core components follow abstract base classes (`ABC`) to keep modules loosely coupled and enforce a consistent interface:
 
-* **Add a new preprocessor:** Subclass `BasePreprocess` in `src/final_project/preprocess.py`, implement `transform(self, X)` (and `fit(self, X, y=None)` if it learns from training data), and insert it into `steps` in `main.py`.
+* **Add a new preprocessor:** Subclass `BasePreprocess` in `src/airbnb_pricing/preprocess.py`, implement `transform(self, X)` (and `fit(self, X, y=None)` if it learns from training data), and insert it into `steps` in `main.py`.
 
-* **Add a new feature:** Subclass `FeatureEngineering` in `src/final_project/feature_engineering.py`, implement `transform(self, X)` returning `X.assign(new_feature=...)`, append the column name to `FE_COLS`, and add the transformer to `steps` in `main.py`.
+* **Add a new feature:** Subclass `FeatureEngineering` in `src/airbnb_pricing/feature_engineering.py`, implement `transform(self, X)` returning `X.assign(new_feature=...)`, append the column name to `FE_COLS`, and add the transformer to `steps` in `main.py`.
 
-* **Add a new model:** Subclass `BaseModel` in `src/final_project/train.py`, implement `fit(self, X, y)` and `predict(self, X)`, and replace `LGBM` in `main.py`.
+* **Add a new model:** Subclass `BaseModel` in `src/airbnb_pricing/train.py`, implement `fit(self, X, y)` and `predict(self, X)`, and replace `LGBM` in `main.py`.
 
-* **Add a new metric:** Subclass `BaseMetrics` in `src/final_project/test.py`, implement `compute(self, y_true, y_pred)`, and register it inside `Test.generate_results()`.
+* **Add a new metric:** Subclass `BaseMetrics` in `src/airbnb_pricing/test.py`, implement `compute(self, y_true, y_pred)`, and register it inside `Test.generate_results()`.
 
 ---
 ## Authorship

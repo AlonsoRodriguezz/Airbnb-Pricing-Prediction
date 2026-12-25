@@ -1,9 +1,9 @@
 from sklearn.model_selection import GroupShuffleSplit
-from final_project.loader import Loader
-from final_project.preprocess import Transformer
-from final_project.feature_engineering import PersonsPerBedroom, MetroToCenterRatio, LocationScore, HostTier, RatingIndex
-from final_project.train import LGBM
-from final_project.test import Test
+from airbnb_pricing.loader import Loader
+from airbnb_pricing.preprocess import Transformer
+from airbnb_pricing.feature_engineering import PersonsPerBedroom, MetroToCenterRatio, LocationScore, HostTier, RatingIndex
+from airbnb_pricing.train import LGBM
+from airbnb_pricing.metrics import Results
 
 def main():
     SEED = 911122506
@@ -31,7 +31,7 @@ def main():
         ('host_tier', HostTier()),
         ('rating_index', RatingIndex()),
         ('transformer', Transformer(cat_cols=CAT_COLS, num_cols=BASE_NUM_COLS + FE_COLS))
-    ]
+    ]   
 
     model = LGBM(steps, params, SEED)
     model.hyperparameter_tuning(X_train, y_train, g_train, n_trials=30)
@@ -40,7 +40,7 @@ def main():
     model.save_model('artifacts/model.pkl')
     
     y_pred = model.predict(X_test)
-    results = Test().generate_results(y_test, y_pred)
+    results = Results().generate_results(y_test, y_pred)
     print(results)
 
 

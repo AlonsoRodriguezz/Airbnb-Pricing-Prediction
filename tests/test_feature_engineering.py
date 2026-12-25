@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from final_project.feature_engineering import (
+from airbnb_pricing.feature_engineering import (
     HostTier,
     LocationScore,
     MetroToCenterRatio,

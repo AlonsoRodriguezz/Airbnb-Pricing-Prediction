@@ -26,7 +26,7 @@ class MedianAE(BaseMetrics):
     def compute(self, y_true, y_pred):
         return median_absolute_error(y_true, y_pred)
 
-class Test:
+class Results:
     def generate_results(self, y_true, y_pred):
         results = {
             'MAE': MAE().compute(y_true, y_pred),

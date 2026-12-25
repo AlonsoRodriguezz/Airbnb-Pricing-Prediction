@@ -1,6 +1,5 @@
 import pandas as pd
-
-from final_project.preprocess import Transformer
+from airbnb_pricing.preprocess import Transformer
 
 
 def test_transformer_encodes_and_drops_columns():

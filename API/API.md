@@ -84,4 +84,4 @@ Response:
 
 ## Maintenance
 
-The API only depends on the raw input columns. Adding or changing preprocessors, features or models in `src/final_project/` does not require changes to `api.py`: rerun `main.py` and restart the server. Update `AirbnbListing` in `api.py` (and the table above) only if the raw input columns change.
+The API only depends on the raw input columns. Adding or changing preprocessors, features or models in `src/airbnb_pricing/` does not require changes to `api.py`: rerun `main.py` and restart the server. Update `AirbnbListing` in `api.py` (and the table above) only if the raw input columns change.
