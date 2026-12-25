@@ -37,7 +37,7 @@ class AirbnbListing(BaseModel):
         "Entire home/apt", "Private room", "Shared room"
     ]
 
-    person_capacity: int = Field(ge=1, le=6)
+    person_capacity: int = Field(ge=2, le=6)
     host_is_superhost: bool
     multi: Literal[0, 1]
     biz: Literal[0, 1]

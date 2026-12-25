@@ -11,8 +11,8 @@ st.set_page_config(
 st.title("🏡 StayPrice")
 st.subheader("Airbnb Price Prediction")
 st.write(
-    "Estimate the nightly price of an Airbnb listing "
-    "across 10 European cities."
+    "Estimate the total price (2-night stay for 2 guests, EUR) of an "
+    "Airbnb listing across 10 European cities."
 )
 
 # Available cities
@@ -41,7 +41,7 @@ room_type = st.selectbox(
 
 person_capacity = st.selectbox(
     "Guest capacity",
-    [1, 2, 3, 4, 5, 6]
+    [2, 3, 4, 5, 6]
 )
 
 bedrooms = st.number_input(
@@ -151,7 +151,7 @@ if st.button("Generate Price Prediction", type="primary"):
 
     prediction = response.json()["predicted_price"]
 
-    st.metric("Estimated Nightly Price", f"€{prediction:.2f}")
+    st.metric("Estimated Price (2 nights, 2 guests)", f"€{prediction:.2f}")
 
     st.subheader("Listing Data Sent to API")
     st.json(listing)  

@@ -1,6 +1,6 @@
 # Airbnb Price Prediction API
 
-REST API that serves price predictions (EUR) for Airbnb listings in 10 European cities. It loads the trained pipeline produced by `main.py` and returns the predicted `realSum` for a single listing.
+REST API that serves price predictions (2-night stay for 2 guests, EUR) for Airbnb listings in 10 European cities. It loads the trained pipeline produced by `main.py` and returns the predicted `realSum` for a single listing.
 
 ## How to run
 
@@ -31,7 +31,7 @@ The request body is a JSON object with the 14 raw fields below, in the same form
 |------------------------------|-------|-------------------------------------------------------------------------------------------------|
 | `city`                       | str   | `amsterdam`, `athens`, `barcelona`, `berlin`, `budapest`, `lisbon`, `london`, `paris`, `rome`, `vienna` |
 | `room_type`                  | str   | `Entire home/apt`, `Private room`, `Shared room`                                                |
-| `person_capacity`            | int   | 1 – 6                                                                                           |
+| `person_capacity`            | int   | 2 – 6                                                                                           |
 | `host_is_superhost`          | bool  | `true` / `false`                                                                                |
 | `multi`                      | int   | `0` / `1` (host with multiple listings)                                                         |
 | `biz`                        | int   | `0` / `1` (commercial host)                                                                     |

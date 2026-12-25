@@ -1,6 +1,6 @@
 # Airbnb Europe Price Prediction
 
-End-to-end Machine Learning library, prediction API, and web app built for nightly Airbnb listing prices prediction (2-night stay for 2 guests in EUR) across 10 European cities, leveraging data from [Kaggle's Airbnb Prices in European cities dataset](https://www.kaggle.com/datasets/thedevastator/airbnb-prices-in-european-cities/data).
+End-to-end Machine Learning library, prediction API, and web app built for Airbnb listing prices prediction (2-night stay for 2 guests in EUR) across 10 European cities, leveraging data from [Kaggle's Airbnb Prices in European cities dataset](https://www.kaggle.com/datasets/thedevastator/airbnb-prices-in-european-cities/data).
 
 ---
 ## Repository structure
@@ -47,7 +47,7 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 
 4. **Training & Tuning:** `LGBM` wraps the steps and a `TransformedTargetRegressor` (`log1p`/`expm1`) in a single `Pipeline`, tunes hyperparameters via Optuna using 5-fold `GroupKFold` CV (minimizing MAE), and exports the fitted pipeline to `artifacts/model.pkl` with `joblib`.
 
-5. **Evaluation:** `Test` evaluates predictions on the holdout set using MAE, MedianAE, RMSE, RMSLE, and $R^2$.
+5. **Evaluation:** `Results` evaluates predictions on the holdout set using MAE, MedianAE, RMSE, RMSLE, and $R^2$.
 
 ---
 ## How to Run
@@ -55,8 +55,8 @@ End-to-end Machine Learning library, prediction API, and web app built for night
 
 ### 1. Clone this Repository
 ```bash
-git clone https://github.com/AlonsoRodriguezz/Final-Project-Computing-for-DS.git
-cd Final-Project-Computing-for-DS
+git clone https://github.com/AlonsoRodriguezz/Airbnb-Pricing-Prediction.git
+cd Airbnb-Pricing-Prediction
 ```
 
 ### 2. Setup
@@ -95,7 +95,7 @@ All core components follow abstract base classes (`ABC`) to keep modules loosely
 
 * **Add a new model:** Subclass `BaseModel` in `src/airbnb_pricing/train.py`, implement `fit(self, X, y)` and `predict(self, X)`, and replace `LGBM` in `main.py`.
 
-* **Add a new metric:** Subclass `BaseMetrics` in `src/airbnb_pricing/test.py`, implement `compute(self, y_true, y_pred)`, and register it inside `Test.generate_results()`.
+* **Add a new metric:** Subclass `BaseMetrics` in `src/airbnb_pricing/metrics.py`, implement `compute(self, y_true, y_pred)`, and register it inside `Results.generate_results()`.
 
 ---
 ## Authorship
